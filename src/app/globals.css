@@ -1,0 +1,53 @@
+/* Inter with optical sizing: tighter, display-cut shapes at headline sizes, text cuts at body sizes. */
+@import "@fontsource-variable/inter/opsz.css";
+@import "tailwindcss";
+
+@theme {
+  /* Neutrals carry the page; green is the one brand colour, used sparingly. */
+  --color-ink: #0e1512;
+  --color-ink-2: #36413c;
+  --color-muted: #646f6a;
+  --color-faint: #98a19d;
+  --color-line: #e4e7e5;
+  --color-line-strong: #d3d8d5;
+  --color-surface: #f5f6f5;
+  --color-brand: #0b6b45;
+  --color-brand-dark: #064a30;
+  --color-brand-soft: #e7f2ec;
+  --color-amber: #c98a00;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
